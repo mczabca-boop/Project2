@@ -33,32 +33,38 @@ func tick(delta: float) -> void:
 
 
 func _update_cooldowns(delta: float) -> void:
-	var to_remove: Array[EnemyBase] = []
-	for enemy in hit_tracker.keys():
-		var remaining: float = hit_tracker[enemy] - delta
+	var to_remove: Array = []
+	for enemy_id in hit_tracker.keys():
+		if not is_instance_id_valid(enemy_id):
+			to_remove.append(enemy_id)
+			continue
+		var remaining: float = float(hit_tracker[enemy_id]) - delta
 		if remaining <= 0.0:
-			to_remove.append(enemy)
+			to_remove.append(enemy_id)
 		else:
-			hit_tracker[enemy] = remaining
-	for enemy in to_remove:
-		hit_tracker.erase(enemy)
+			hit_tracker[enemy_id] = remaining
+	for enemy_id in to_remove:
+		hit_tracker.erase(enemy_id)
 
 
 func apply_hits(delta: float) -> void:
 	var enemies: Array = game_manager.get_enemies()
 	var tolerance: float = speed * delta + 10.0
 	for enemy in enemies:
-		if enemy == null or enemy.is_dead():
+		if enemy == null:
+			continue
+		if not is_instance_valid(enemy) or enemy.is_dead():
 			continue
 		if enemy.lane_index != lane_index:
 			continue
 		var vertical_delta: float = abs(enemy.distance_to_wall - traveled_distance)
 		if vertical_delta > tolerance:
 			continue
-		if hit_tracker.has(enemy):
+		var enemy_id: int = enemy.get_instance_id()
+		if hit_tracker.has(enemy_id):
 			continue
 		enemy.apply_damage(base_damage * damage_multiplier)
-		hit_tracker[enemy] = cooldown_per_target
+		hit_tracker[enemy_id] = cooldown_per_target
 
 
 func _draw() -> void:
