@@ -1,0 +1,206 @@
+{
+  "world": {
+    "lane_count": 10,
+    "lane_width": 40,
+    "spawn_distance": 1000.0,
+    "wall_position": 0.0,
+    "base_enemy_speed": 50.0,
+    "wall_hp": 1000,
+    "wave_interval": 20.0,
+    "total_waves": 10
+  },
+  "waves": {
+    "base_enemy_count": 20,
+    "enemy_increment_per_wave": 5,
+    "archer_ratio_from_wave": 2,
+    "archer_ratio": 0.2,
+    "brute_ratio_from_wave": 3,
+    "brute_ratio": 0.1,
+    "boss_wave": 10,
+    "boss_count": 1
+  },
+  "enemies": {
+    "melee": {
+      "display_name": "Grunt",
+      "max_hp": 100,
+      "move_speed": 50.0,
+      "attack_cooldown": 1.0,
+      "attack_damage": 10,
+      "type": "melee"
+    },
+    "archer": {
+      "display_name": "Archer",
+      "max_hp": 60,
+      "move_speed": 50.0,
+      "attack_cooldown": 1.0,
+      "attack_damage": 8,
+      "type": "archer",
+      "attack_range": 200.0
+    },
+    "brute": {
+      "display_name": "Brute",
+      "max_hp": 300,
+      "move_speed": 50.0,
+      "attack_cooldown": 1.0,
+      "attack_damage": 5,
+      "type": "melee"
+    },
+    "boss": {
+      "display_name": "Overlord",
+      "max_hp": 1000,
+      "move_speed": 50.0,
+      "attack_cooldown": 1.0,
+      "attack_damage": 40,
+      "type": "boss"
+    }
+  },
+  "towers": {
+    "general": {
+      "display_name": "General",
+      "position_lane": 4,
+      "attack_cooldown": 0.5,
+      "base_damage": 40.0,
+      "base_pierce": 0,
+      "base_multishot": 1,
+      "damage_multiplier": 1.0,
+      "projectile_id": "general_arrow",
+      "projectile_speed": 500.0
+    },
+    "mage_ice": {
+      "display_name": "Ice Mage",
+      "position_lane": 5,
+      "attack_cooldown": 2.0,
+      "base_damage": 50.0,
+      "projectile_id": "ice_shard",
+      "projectile_speed": 300.0,
+      "base_pierce": 0,
+      "freeze_duration": 1.0,
+      "base_aoe_radius": 0.0
+    },
+    "mage_fire": {
+      "display_name": "Fire Mage",
+      "position_lane": 5,
+      "attack_cooldown": 2.0,
+      "base_damage": 60.0,
+      "projectile_id": "fireball",
+      "projectile_speed": 300.0,
+      "explosion_radius": 50.0,
+      "splash_factor": 0.5
+    },
+    "mage_lightning": {
+      "display_name": "Lightning Mage",
+      "position_lane": 5,
+      "attack_cooldown": 2.0,
+      "base_damage": 80.0,
+      "target_count": 1
+    },
+    "boulder": {
+      "spawn_interval": 4.0,
+      "move_speed": 100.0,
+      "width": 40.0,
+      "base_damage": 60.0,
+      "base_count": 1,
+      "cooldown_per_target": 0.2
+    }
+  },
+  "projectiles": {
+    "general_arrow": {
+      "radius": 4.0,
+      "color": "#e3c176ff"
+    },
+    "ice_shard": {
+      "radius": 6.0,
+      "color": "#73d9ffff"
+    },
+    "fireball": {
+      "radius": 8.0,
+      "color": "#ff7f50ff"
+    }
+  },
+  "upgrades": [
+    {
+      "id": "general_pierce",
+      "category": "general",
+      "type": "add_pierce",
+      "value": 1,
+      "description": "General arrows pierce +1 enemy."
+    },
+    {
+      "id": "general_multishot",
+      "category": "general",
+      "type": "add_multishot",
+      "value": 1,
+      "modifier": 0.8,
+      "description": "General fires +1 arrow with 0.8x damage per arrow."
+    },
+    {
+      "id": "general_damage",
+      "category": "general",
+      "type": "mul_damage",
+      "value": 1.6,
+      "description": "General arrow damage x1.6."
+    },
+    {
+      "id": "ice_pierce",
+      "category": "mage_ice",
+      "type": "add_pierce",
+      "value": 1,
+      "modifier": 0.8,
+      "description": "Ice shard pierce +1 with 0.8x damage scaling."
+    },
+    {
+      "id": "ice_aoe_freeze",
+      "category": "mage_ice",
+      "type": "aoe_freeze",
+      "radius": 50.0,
+      "description": "Ice shard freezes enemies within +50 radius for 1s."
+    },
+    {
+      "id": "fire_damage",
+      "category": "mage_fire",
+      "type": "mul_damage",
+      "value": 1.6,
+      "description": "Fireball damage x1.6."
+    },
+    {
+      "id": "fire_radius",
+      "category": "mage_fire",
+      "type": "add_radius",
+      "value": 50.0,
+      "description": "Fireball explosion radius +50."
+    },
+    {
+      "id": "lightning_targets",
+      "category": "mage_lightning",
+      "type": "add_target",
+      "value": 1,
+      "modifier": 0.8,
+      "description": "Lightning strikes +1 enemy with 0.8x damage scaling."
+    },
+    {
+      "id": "lightning_damage",
+      "category": "mage_lightning",
+      "type": "mul_damage",
+      "value": 1.6,
+      "description": "Lightning damage x1.6."
+    },
+    {
+      "id": "boulder_damage",
+      "category": "boulder",
+      "type": "mul_damage",
+      "value": 1.6,
+      "description": "Boulder damage x1.6."
+    },
+    {
+      "id": "boulder_count",
+      "category": "boulder",
+      "type": "add_count",
+      "value": 1,
+      "modifier": 0.8,
+      "description": "Spawn +1 boulder; each boulder deals 0.8x damage."
+    }
+  ],
+  "ui": {
+    "font_size": 16
+  }
+}

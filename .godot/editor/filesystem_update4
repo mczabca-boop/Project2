@@ -1,0 +1,14 @@
+res://scripts/boulder.gd
+res://scripts/game_manager.gd
+res://scripts/lightning.gd
+res://scripts/spawner.gd
+res://scripts/ui_root.gd
+res://scripts/enemies/enemy_base.gd
+res://scripts/towers/fire_mage.gd
+res://scripts/towers/lightning_mage.gd
+res://scripts/towers/general_tower.gd
+res://scripts/towers/ice_mage.gd
+res://scripts/projectiles/projectile_base.gd
+res://scripts/projectiles/arrow.gd
+res://scripts/projectiles/fire_projectile.gd
+res://scripts/projectiles/ice_projectile.gd
