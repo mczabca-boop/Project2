@@ -1,14 +1,14 @@
 extends Node
 class_name Spawner
 
-const ENEMY_SCRIPT_PATHS := {
+const ENEMY_SCRIPT_PATHS: Dictionary = {
 	"melee": "res://scripts/enemies/melee_enemy.gd",
 	"brute": "res://scripts/enemies/melee_enemy.gd",
 	"boss": "res://scripts/enemies/melee_enemy.gd",
 	"archer": "res://scripts/enemies/archer_enemy.gd"
 }
 
-const BOULDER_SCRIPT_PATH := "res://scripts/boulder.gd"
+const BOULDER_SCRIPT_PATH: String = "res://scripts/boulder.gd"
 
 var game_manager: GameManager
 var world_config: Dictionary = {}
@@ -61,8 +61,8 @@ func start_wave(index: int, composition: Dictionary, duration: float) -> void:
 	var entries: Array[String] = []
 	for enemy_type_value in composition.keys():
 		var enemy_type: String = str(enemy_type_value)
-		var count: int = int(composition.get(enemy_type, 0))
-		for i in count:
+		var count: int = int(composition.get(enemy_type_value, 0))
+		for i in range(count):
 			entries.append(enemy_type)
 
 	if entries.is_empty():
@@ -70,11 +70,10 @@ func start_wave(index: int, composition: Dictionary, duration: float) -> void:
 		return
 
 	var interval: float = duration / float(entries.size())
-	for idx in entries.size():
-		var entry: Dictionary = {
-			"type": entries[idx],
-			"time": interval * idx
-		}
+	for idx in range(entries.size()):
+		var entry: Dictionary = {}
+		entry["type"] = entries[idx]
+		entry["time"] = interval * idx
 		spawn_schedule.append(entry)
 
 
@@ -145,9 +144,9 @@ func spawn_boulders() -> void:
 func _select_unique_lanes(count: int) -> Array[int]:
 	var result: Array[int] = []
 	var available: Array[int] = []
-	for lane in lane_count:
-		available.append(lane)
-	for i in count:
+	for lane_idx in range(lane_count):
+		available.append(lane_idx)
+	for _i in range(count):
 		if available.is_empty():
 			break
 		var index: int = rng.randi_range(0, available.size() - 1)

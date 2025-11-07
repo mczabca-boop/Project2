@@ -9,6 +9,7 @@ func initialize(manager: GameManager, owner_ref: Node, start_position: Vector2, 
 	configure_base(manager, owner_ref, start_position, target_position, projectile_speed, base_damage, 0)
 	explosion_radius = radius
 	splash_factor = splash
+	modulate = Color(1.0, 0.65, 0.3, 1.0)
 	hit_radius = 14.0
 
 
@@ -21,6 +22,8 @@ func on_tick(_delta: float) -> void:
 
 
 func on_hit(enemy: EnemyBase) -> void:
+	if game_manager:
+		game_manager.spawn_explosion_effect(enemy.global_position, max(explosion_radius, 30.0), Color(1.0, 0.55, 0.2, 0.9))
 	enemy.apply_damage(damage)
 	if explosion_radius > 0.0:
 		for other in game_manager.get_enemies():
@@ -34,4 +37,7 @@ func on_hit(enemy: EnemyBase) -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 8.0, Color(1.0, 0.5, 0.2))
+	var outer_color: Color = Color(1.0, 0.4, 0.1)
+	var inner_color: Color = Color(1.0, 0.8, 0.4)
+	draw_circle(Vector2.ZERO, 10.0, outer_color)
+	draw_circle(Vector2.ZERO, 6.0, inner_color)

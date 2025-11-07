@@ -19,6 +19,7 @@ var attack_timer: float = 0.0
 var pending_attack_damage: int = 0
 var freeze_timer: float = 0.0
 var enemy_type: String = "melee"
+var collision_radius: float = 16.0
 
 func initialize(manager: GameManager, enemy_data: Dictionary, lane: int, start_distance: float, enemy_id: String) -> void:
 	game_manager = manager
@@ -35,6 +36,7 @@ func initialize(manager: GameManager, enemy_data: Dictionary, lane: int, start_d
 	attack_timer = 0.0
 	pending_attack_damage = 0
 	freeze_timer = 0.0
+	collision_radius = float(config.get("collision_radius", 16.0))
 	update_lane_position()
 	queue_redraw()
 
@@ -124,15 +126,20 @@ func on_death() -> void:
 
 func _draw() -> void:
 	var color: Color = get_color()
-	var radius: float = 8.0
+	var radius: float = collision_radius
 	draw_circle(Vector2.ZERO, radius, color)
 	var hp_ratio: float = 0.0 if max_hp <= 0 else hp / max_hp
-	var bar_width: float = 20.0
+	var bar_width: float = 26.0
 	var bar_height: float = 3.0
 	var bar_color: Color = Color(0.2, 0.8, 0.2)
 	var back_color: Color = Color(0.2, 0.2, 0.2)
-	draw_rect(Rect2(Vector2(-bar_width * 0.5, -12), Vector2(bar_width, bar_height)), back_color)
-	draw_rect(Rect2(Vector2(-bar_width * 0.5, -12), Vector2(bar_width * hp_ratio, bar_height)), bar_color)
+	var bar_y := -radius - 8.0
+	draw_rect(Rect2(Vector2(-bar_width * 0.5, bar_y), Vector2(bar_width, bar_height)), back_color)
+	draw_rect(Rect2(Vector2(-bar_width * 0.5, bar_y), Vector2(bar_width * hp_ratio, bar_height)), bar_color)
+
+
+func get_collision_radius() -> float:
+	return collision_radius
 
 
 func get_color() -> Color:

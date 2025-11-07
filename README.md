@@ -12,7 +12,8 @@ That is enough to simulate all 10 waves including the boss wave and upgrade flow
 
 ## Core Loop
 
-- Enemies spawn 1000 units away from the wall and advance at 50 units/s.
+- Enemies spawn 800 units away from the wall and advance at 30 units/s for melee (20 for archers) so you get more breathing room.
+- The battlefield is split into 20 narrow lanes, so projectiles and enemies are visually separated.
 - Every wave lasts 20 seconds; after waves 1–9 you receive a 3-choice upgrade dialog. Selecting an option instantly resumes the game and starts the next wave.
 - Wave 10 adds the boss. Victory triggers when all waves are cleared and no enemies remain. Defeat triggers if the wall HP (starts at 1000) reaches 0.
 - The UI header shows wall HP, current wave, and status. Upgrade cards are text-buttons; results (victory/defeat) surface via a center label.

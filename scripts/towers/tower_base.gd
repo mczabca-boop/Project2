@@ -47,5 +47,9 @@ func compute_damage_multiplier() -> float:
 	return pow(0.8, damage_penalty_stacks) * pow(1.6, damage_bonus_stacks)
 
 
+func get_projectile_spawn_position() -> Vector2:
+	return global_position
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2(-8, -8), Vector2(16, 16)), Color(0.6, 0.6, 0.6))

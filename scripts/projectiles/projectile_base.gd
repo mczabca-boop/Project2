@@ -17,6 +17,7 @@ func configure_base(manager: GameManager, owner_ref: Node, start_position: Vecto
 	game_manager = manager
 	owner_node = owner_ref
 	global_position = start_position
+	z_index = 5
 	speed = projectile_speed
 	damage = base_damage
 	remaining_pierce = max(0, int(pierce))
@@ -43,7 +44,8 @@ func try_hit_enemy(enemy: EnemyBase) -> bool:
 		return false
 	if hit_targets.has(enemy):
 		return false
-	if global_position.distance_to(enemy.global_position) > hit_radius:
+	var total_radius: float = hit_radius + enemy.get_collision_radius()
+	if global_position.distance_to(enemy.global_position) > total_radius:
 		return false
 	hit_targets[enemy] = true
 	on_hit(enemy)

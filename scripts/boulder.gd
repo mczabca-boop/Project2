@@ -3,12 +3,14 @@ class_name Boulder
 
 var game_manager: GameManager
 var lane_index: int = 0
+var occupied_width: int = 2
 var speed: float = 100.0
 var base_damage: float = 60.0
 var damage_multiplier: float = 1.0
 var cooldown_per_target: float = 0.2
 var traveled_distance: float = 0.0
 var hit_tracker: Dictionary = {}
+var lane_width: float = 20.0
 
 func initialize(manager: GameManager, config: Dictionary, lane: int, multiplier: float) -> void:
 	game_manager = manager
@@ -17,6 +19,7 @@ func initialize(manager: GameManager, config: Dictionary, lane: int, multiplier:
 	base_damage = float(config.get("base_damage", 60.0))
 	damage_multiplier = multiplier
 	cooldown_per_target = float(config.get("cooldown_per_target", 0.2))
+	lane_width = game_manager.get_lane_width()
 	traveled_distance = 0.0
 	hit_tracker.clear()
 	global_position = Vector2(game_manager.get_lane_position(lane_index), game_manager.get_spawn_distance())
@@ -55,7 +58,7 @@ func apply_hits(delta: float) -> void:
 			continue
 		if not is_instance_valid(enemy) or enemy.is_dead():
 			continue
-		if enemy.lane_index != lane_index:
+		if abs(enemy.lane_index - lane_index) >= occupied_width:
 			continue
 		var vertical_delta: float = abs(enemy.distance_to_wall - traveled_distance)
 		if vertical_delta > tolerance:
@@ -68,4 +71,8 @@ func apply_hits(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 8.0, Color(0.5, 0.4, 0.3))
+	var radius: float = lane_width * occupied_width * 0.5
+	var body_color := Color(0.55, 0.42, 0.28)
+	var edge_color := Color(0.35, 0.25, 0.15)
+	draw_circle(Vector2.ZERO, radius, body_color)
+	draw_circle(Vector2.ZERO, radius, edge_color, 2.0)

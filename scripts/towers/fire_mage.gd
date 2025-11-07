@@ -29,7 +29,7 @@ func perform_attack() -> bool:
 	if projectile == null:
 		return false
 	var damage: float = base_damage * compute_damage_multiplier()
-	projectile.initialize(game_manager, self, global_position, target, projectile_speed, damage, explosion_radius, splash_factor)
+	projectile.initialize(game_manager, self, get_projectile_spawn_position(), target, projectile_speed, damage, explosion_radius, splash_factor)
 	projectile.apply_visual_config(game_manager.get_projectile_config(projectile_id))
 	game_manager.register_projectile(projectile)
 	return true
@@ -46,3 +46,7 @@ func apply_upgrade(upgrade: Dictionary) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2(-9, -9), Vector2(18, 18)), Color(1.0, 0.4, 0.2))
+
+
+func get_projectile_spawn_position() -> Vector2:
+	return global_position + Vector2(8, 0)

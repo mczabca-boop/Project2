@@ -9,6 +9,7 @@ func initialize(manager: GameManager, owner_ref: Node, start_position: Vector2, 
 	configure_base(manager, owner_ref, start_position, target_position, projectile_speed, base_damage, pierce)
 	freeze_duration = freeze_time
 	aoe_radius = radius
+	modulate = Color(0.7, 0.9, 1.0, 1.0)
 	hit_radius = 12.0
 
 
@@ -39,4 +40,8 @@ func on_hit(enemy: EnemyBase) -> void:
 
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 6.0, Color(0.5, 0.9, 1.0))
+	var outer_color: Color = Color(0.2, 0.75, 1.0, 0.95)
+	var inner_color: Color = Color(0.85, 0.98, 1.0, 0.95)
+	draw_circle(Vector2.ZERO, 9.0, outer_color)
+	draw_circle(Vector2.ZERO, 5.0, inner_color)
+	draw_circle(Vector2.ZERO, 3.0, Color(1.0, 1.0, 1.0, 0.9))

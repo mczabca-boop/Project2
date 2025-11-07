@@ -178,6 +178,10 @@ func get_lane_count() -> int:
 	return lane_positions.size()
 
 
+func get_lane_width() -> float:
+	return float(world_config.get("lane_width", 20.0))
+
+
 func get_projectile_config(projectile_id: String) -> Dictionary:
 	return projectile_defs.get(projectile_id, {})
 
@@ -282,6 +286,12 @@ func unregister_boulder(boulder: Boulder) -> void:
 	active_boulders.erase(boulder)
 	if is_instance_valid(boulder):
 		boulder.queue_free()
+
+
+func spawn_explosion_effect(position: Vector2, radius: float, color: Color) -> void:
+	var explosion: ExplosionEffect = ExplosionEffect.new()
+	explosion.initialize(position, radius, color)
+	effect_container.add_child(explosion)
 
 
 func notify_wall_damage(amount: int) -> void:
@@ -426,4 +436,4 @@ func _draw() -> void:
 	for i in range(lane_count + 1):
 		var x: float = i * lane_width
 		draw_line(Vector2(x, 0), Vector2(x, spawn_distance), grid_color, 1.0)
-	draw_rect(Rect2(Vector2(0, spawn_distance), Vector2(total_width, 30.0)), Color(0.3, 0.3, 0.35, 0.8), true)
+	draw_rect(Rect2(Vector2(0, spawn_distance), Vector2(total_width, 30.0)), Color(0.4, 0.25, 0.15, 1.0), true)

@@ -1,8 +1,8 @@
 {
   "world": {
-    "lane_count": 10,
-    "lane_width": 40,
-    "spawn_distance": 1000.0,
+    "lane_count": 20,
+    "lane_width": 20,
+    "spawn_distance": 800.0,
     "wall_position": 0.0,
     "base_enemy_speed": 50.0,
     "wall_hp": 1000,
@@ -11,7 +11,7 @@
   },
   "waves": {
     "base_enemy_count": 20,
-    "enemy_increment_per_wave": 5,
+    "enemy_increment_per_wave": 10,
     "archer_ratio_from_wave": 2,
     "archer_ratio": 0.2,
     "brute_ratio_from_wave": 3,
@@ -22,54 +22,58 @@
   "enemies": {
     "melee": {
       "display_name": "Grunt",
-      "max_hp": 100,
-      "move_speed": 50.0,
+      "max_hp": 200,
+      "move_speed": 30.0,
       "attack_cooldown": 1.0,
       "attack_damage": 10,
-      "type": "melee"
+      "type": "melee",
+      "collision_radius": 16.0
     },
     "archer": {
       "display_name": "Archer",
-      "max_hp": 60,
-      "move_speed": 50.0,
+      "max_hp": 120,
+      "move_speed": 20.0,
       "attack_cooldown": 1.0,
       "attack_damage": 8,
       "type": "archer",
-      "attack_range": 200.0
+      "attack_range": 200.0,
+      "collision_radius": 16.0
     },
     "brute": {
       "display_name": "Brute",
-      "max_hp": 300,
-      "move_speed": 50.0,
+      "max_hp": 600,
+      "move_speed": 30.0,
       "attack_cooldown": 1.0,
       "attack_damage": 5,
-      "type": "melee"
+      "type": "melee",
+      "collision_radius": 16.0
     },
     "boss": {
       "display_name": "Overlord",
-      "max_hp": 1000,
-      "move_speed": 50.0,
+      "max_hp": 2000,
+      "move_speed": 30.0,
       "attack_cooldown": 1.0,
       "attack_damage": 40,
-      "type": "boss"
+      "type": "boss",
+      "collision_radius": 24.0
     }
   },
   "towers": {
     "general": {
       "display_name": "General",
-      "position_lane": 4,
+      "position_lane": 9,
       "attack_cooldown": 0.5,
       "base_damage": 40.0,
       "base_pierce": 0,
       "base_multishot": 1,
       "damage_multiplier": 1.0,
       "projectile_id": "general_arrow",
-      "projectile_speed": 500.0
+      "projectile_speed": 750.0
     },
     "mage_ice": {
       "display_name": "Ice Mage",
-      "position_lane": 5,
-      "attack_cooldown": 2.0,
+      "position_lane": 10,
+      "attack_cooldown": 5.0,
       "base_damage": 50.0,
       "projectile_id": "ice_shard",
       "projectile_speed": 300.0,
@@ -79,8 +83,8 @@
     },
     "mage_fire": {
       "display_name": "Fire Mage",
-      "position_lane": 5,
-      "attack_cooldown": 2.0,
+      "position_lane": 10,
+      "attack_cooldown": 4.2,
       "base_damage": 60.0,
       "projectile_id": "fireball",
       "projectile_speed": 300.0,
@@ -89,7 +93,7 @@
     },
     "mage_lightning": {
       "display_name": "Lightning Mage",
-      "position_lane": 5,
+      "position_lane": 10,
       "attack_cooldown": 2.0,
       "base_damage": 80.0,
       "target_count": 1

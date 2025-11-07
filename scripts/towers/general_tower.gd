@@ -40,7 +40,7 @@ func fire_arrow(target: EnemyBase) -> void:
 	if arrow == null:
 		return
 	var damage: float = base_damage * compute_damage_multiplier()
-	arrow.initialize(game_manager, self, global_position, target, projectile_speed, damage, pierce)
+	arrow.initialize(game_manager, self, get_projectile_spawn_position(), target, projectile_speed, damage, pierce)
 	arrow.apply_visual_config(game_manager.get_projectile_config(projectile_id))
 	game_manager.register_projectile(arrow)
 
