@@ -32,6 +32,7 @@ var boulder_count: int = 1
 var boulder_damage_multiplier: float = 1.0
 var boulder_damage_penalty_stacks: int = 0
 var boulder_damage_bonus_stacks: int = 0
+var boulder_enabled: bool = false
 
 func configure(new_world_config: Dictionary, new_enemy_defs: Dictionary) -> void:
 	world_config = new_world_config
@@ -47,6 +48,7 @@ func configure_boulder(boulder_data: Dictionary) -> void:
 	boulder_timer = 0.0
 	boulder_damage_penalty_stacks = 0
 	boulder_damage_bonus_stacks = 0
+	boulder_enabled = false
 	update_boulder_multiplier()
 
 
@@ -118,6 +120,8 @@ func cleanup_finished_spawns() -> void:
 
 
 func handle_boulders(delta: float) -> void:
+	if not boulder_enabled:
+		return
 	if boulder_config.is_empty() or game_manager == null or game_manager.state != GameManager.GameState.RUNNING:
 		return
 	boulder_timer += delta
@@ -170,3 +174,12 @@ func update_boulder_multiplier() -> void:
 	var base_damage: float = pow(0.8, boulder_damage_penalty_stacks)
 	var boosted: float = pow(1.6, boulder_damage_bonus_stacks)
 	boulder_damage_multiplier = base_damage * boosted
+
+
+func enable_boulders() -> void:
+	boulder_enabled = true
+	boulder_timer = 0.0
+
+
+func is_boulder_enabled() -> bool:
+	return boulder_enabled

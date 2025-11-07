@@ -72,7 +72,7 @@ func apply_hits(delta: float) -> void:
 
 func _draw() -> void:
 	var radius: float = lane_width * occupied_width * 0.5
-	var body_color := Color(0.55, 0.42, 0.28)
-	var edge_color := Color(0.35, 0.25, 0.15)
+	var body_color: Color = Color(0.55, 0.42, 0.28)
+	var edge_color: Color = Color(0.35, 0.25, 0.15)
 	draw_circle(Vector2.ZERO, radius, body_color)
 	draw_circle(Vector2.ZERO, radius, edge_color, 2.0)

@@ -14,6 +14,14 @@ enum GameState { INIT, RUNNING, UPGRADING, VICTORY, DEFEAT }
 @onready var boulder_container: Node2D = $Boulders
 @onready var tower_container: Node2D = $Towers
 
+const TOWER_SCRIPTS := {
+	"general": "res://scripts/towers/general_tower.gd",
+	"mage_ice": "res://scripts/towers/ice_mage.gd",
+	"mage_fire": "res://scripts/towers/fire_mage.gd",
+	"mage_lightning": "res://scripts/towers/lightning_mage.gd",
+	"boulder_mage": "res://scripts/towers/boulder_mage.gd"
+}
+
 var config: Dictionary = {}
 var world_config: Dictionary = {}
 var wave_config: Dictionary = {}
@@ -41,6 +49,16 @@ var boulder_pool: Array[Boulder] = []
 var lane_positions: Array[float] = []
 
 var tower_stats: Dictionary = {}
+var tower_unlocked: Dictionary = {
+	"general": true,
+	"mage_ice": false,
+	"mage_fire": false,
+	"mage_lightning": false,
+	"boulder_mage": false
+}
+var general_lane_index: int = 0
+var mage_lane_offsets: Array[int] = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5]
+var next_mage_lane_offset_index: int = 0
 
 signal wall_hp_changed(current_hp: int)
 signal wave_started(wave_index: int)
@@ -76,11 +94,14 @@ func load_config() -> void:
 	projectile_defs = config.get("projectiles", {})
 	boulder_def = tower_defs.get("boulder", {})
 	upgrade_pool.clear()
-	var upgrades_value = config.get("upgrades", [])
+	var upgrades_value: Variant = config.get("upgrades", [])
 	if upgrades_value is Array:
 		for item in upgrades_value:
 			if item is Dictionary:
 				upgrade_pool.append(item)
+	var general_data: Dictionary = tower_defs.get("general", {})
+	general_lane_index = int(general_data.get("position_lane", 0))
+	next_mage_lane_offset_index = 0
 
 
 func initialize_lanes() -> void:
@@ -106,58 +127,15 @@ func initialize_systems() -> void:
 func initialize_towers() -> void:
 	active_towers.clear()
 	tower_stats.clear()
-
-	var general_data: Dictionary = tower_defs.get("general", {})
-	if not general_data.is_empty():
-		var general_script: Script = load("res://scripts/towers/general_tower.gd") as Script
-		if general_script == null:
-			push_error("Failed to load general tower script.")
-		else:
-			var general: GeneralTower = general_script.new() as GeneralTower
-			if general:
-				general.initialize(self, general_data)
-				tower_container.add_child(general)
-				active_towers.append(general)
-				tower_stats["general"] = general
-
-	var ice_data: Dictionary = tower_defs.get("mage_ice", {})
-	if not ice_data.is_empty():
-		var ice_script: Script = load("res://scripts/towers/ice_mage.gd") as Script
-		if ice_script == null:
-			push_error("Failed to load ice mage script.")
-		else:
-			var ice: IceMage = ice_script.new() as IceMage
-			if ice:
-				ice.initialize(self, ice_data)
-				tower_container.add_child(ice)
-				active_towers.append(ice)
-				tower_stats["mage_ice"] = ice
-
-	var fire_data: Dictionary = tower_defs.get("mage_fire", {})
-	if not fire_data.is_empty():
-		var fire_script: Script = load("res://scripts/towers/fire_mage.gd") as Script
-		if fire_script == null:
-			push_error("Failed to load fire mage script.")
-		else:
-			var fire: FireMage = fire_script.new() as FireMage
-			if fire:
-				fire.initialize(self, fire_data)
-				tower_container.add_child(fire)
-				active_towers.append(fire)
-				tower_stats["mage_fire"] = fire
-
-	var lightning_data: Dictionary = tower_defs.get("mage_lightning", {})
-	if not lightning_data.is_empty():
-		var lightning_script: Script = load("res://scripts/towers/lightning_mage.gd") as Script
-		if lightning_script == null:
-			push_error("Failed to load lightning mage script.")
-		else:
-			var lightning: LightningMage = lightning_script.new() as LightningMage
-			if lightning:
-				lightning.initialize(self, lightning_data)
-				tower_container.add_child(lightning)
-				active_towers.append(lightning)
-				tower_stats["mage_lightning"] = lightning
+	tower_unlocked = {
+		"general": true,
+		"mage_ice": false,
+		"mage_fire": false,
+		"mage_lightning": false,
+		"boulder_mage": false
+	}
+	next_mage_lane_offset_index = 0
+	spawn_tower("general")
 
 
 func reset_wall() -> void:
@@ -288,6 +266,55 @@ func unregister_boulder(boulder: Boulder) -> void:
 		boulder.queue_free()
 
 
+func spawn_tower(category: String) -> void:
+	if tower_stats.has(category):
+		return
+	var tower_data_raw: Dictionary = tower_defs.get(category, {})
+	if tower_data_raw.is_empty():
+		return
+	var tower_data: Dictionary = tower_data_raw.duplicate()
+	if category != "general":
+		tower_data["position_lane"] = get_next_mage_lane()
+	var script_path: String = str(TOWER_SCRIPTS.get(category, ""))
+	if script_path == "":
+		return
+	var tower_script: Script = load(script_path) as Script
+	if tower_script == null:
+		return
+	var tower: TowerBase = tower_script.new() as TowerBase
+	if tower == null:
+		return
+	tower.initialize(self, tower_data)
+	tower_container.add_child(tower)
+	active_towers.append(tower)
+	tower_stats[category] = tower
+	tower_unlocked[category] = true
+
+
+func unlock_tower(category: String) -> void:
+	if tower_unlocked.get(category, false):
+		return
+	spawn_tower(category)
+
+
+func unlock_boulders() -> void:
+	if spawner.is_boulder_enabled():
+		return
+	spawn_tower("boulder_mage")
+	spawner.enable_boulders()
+
+
+func get_next_mage_lane() -> int:
+	var lane: int = general_lane_index
+	if mage_lane_offsets.is_empty():
+		return clamp(lane, 0, get_lane_count() - 1)
+	var offset_index: int = next_mage_lane_offset_index % mage_lane_offsets.size()
+	var offset: int = mage_lane_offsets[offset_index]
+	next_mage_lane_offset_index += 1
+	lane += offset
+	return clamp(lane, 0, get_lane_count() - 1)
+
+
 func spawn_explosion_effect(position: Vector2, radius: float, color: Color) -> void:
 	var explosion: ExplosionEffect = ExplosionEffect.new()
 	explosion.initialize(position, radius, color)
@@ -332,12 +359,19 @@ func apply_upgrade(upgrade_id: String) -> void:
 	for upgrade in upgrade_pool:
 		if upgrade.get("id", "") == upgrade_id:
 			var category: String = str(upgrade.get("category", ""))
+			var upgrade_type: String = str(upgrade.get("type", ""))
 			if category == "boulder":
-				spawner.apply_boulder_upgrade(upgrade)
+				if upgrade_type == "summon":
+					unlock_boulders()
+				else:
+					spawner.apply_boulder_upgrade(upgrade)
 			else:
-				var tower: TowerBase = tower_stats.get(category)
-				if tower:
-					tower.apply_upgrade(upgrade)
+				if upgrade_type == "summon":
+					unlock_tower(category)
+				else:
+					var tower: TowerBase = tower_stats.get(category)
+					if tower:
+						tower.apply_upgrade(upgrade)
 			break
 	ui_root.hide_upgrade_prompt()
 	resume_after_upgrade()
@@ -437,3 +471,22 @@ func _draw() -> void:
 		var x: float = i * lane_width
 		draw_line(Vector2(x, 0), Vector2(x, spawn_distance), grid_color, 1.0)
 	draw_rect(Rect2(Vector2(0, spawn_distance), Vector2(total_width, 30.0)), Color(0.4, 0.25, 0.15, 1.0), true)
+
+
+func is_upgrade_available(upgrade: Dictionary) -> bool:
+	var category: String = str(upgrade.get("category", ""))
+	var upgrade_type: String = str(upgrade.get("type", ""))
+
+	if category == "boulder":
+		var boulder_enabled: bool = spawner.is_boulder_enabled()
+		if not boulder_enabled:
+			return upgrade_type == "summon"
+		return upgrade_type != "summon"
+
+	if not tower_unlocked.has(category):
+		return true
+
+	var unlocked: bool = tower_unlocked.get(category, false)
+	if not unlocked:
+		return upgrade_type == "summon"
+	return upgrade_type != "summon"

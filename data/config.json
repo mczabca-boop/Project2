@@ -105,6 +105,11 @@
       "base_damage": 60.0,
       "base_count": 1,
       "cooldown_per_target": 0.2
+    },
+    "boulder_mage": {
+      "display_name": "Boulder Mage",
+      "position_lane": 11,
+      "attack_cooldown": 1.0
     }
   },
   "projectiles": {
@@ -122,6 +127,30 @@
     }
   },
   "upgrades": [
+    {
+      "id": "summon_mage_fire",
+      "category": "mage_fire",
+      "type": "summon",
+      "description": "召唤火法师，开始施放火球。"
+    },
+    {
+      "id": "summon_mage_ice",
+      "category": "mage_ice",
+      "type": "summon",
+      "description": "召唤冰法师，发射冰冻弹。"
+    },
+    {
+      "id": "summon_mage_lightning",
+      "category": "mage_lightning",
+      "type": "summon",
+      "description": "召唤雷法师，发射闪电。"
+    },
+    {
+      "id": "summon_boulder",
+      "category": "boulder",
+      "type": "summon",
+      "description": "开启滚石攻势。"
+    },
     {
       "id": "general_pierce",
       "category": "general",

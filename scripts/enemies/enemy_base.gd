@@ -133,7 +133,7 @@ func _draw() -> void:
 	var bar_height: float = 3.0
 	var bar_color: Color = Color(0.2, 0.8, 0.2)
 	var back_color: Color = Color(0.2, 0.2, 0.2)
-	var bar_y := -radius - 8.0
+	var bar_y: float = -radius - 8.0
 	draw_rect(Rect2(Vector2(-bar_width * 0.5, bar_y), Vector2(bar_width, bar_height)), back_color)
 	draw_rect(Rect2(Vector2(-bar_width * 0.5, bar_y), Vector2(bar_width * hp_ratio, bar_height)), bar_color)
 

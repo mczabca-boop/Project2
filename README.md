@@ -21,10 +21,10 @@ That is enough to simulate all 10 waves including the boss wave and upgrade flow
 ## Player Arsenal
 
 - **General**: Fires arrows every 0.5s from the center lane. Upgrades: +pierce, +multishot (0.8x damage per additional arrow), or +damage (1.6x).
-- **Ice Mage**: Launches shards every 2s; on hit freezes the target (1s). Upgrades: +pierce (0.8x damage) or add an AoE freeze radius (+50 per upgrade).
-- **Fire Mage**: Shoots fireballs every 2s. Hits trigger a point explosion (target takes full damage, nearby units take 50%). Upgrades: +damage (1.6x) or +radius (+50).
-- **Lightning Mage**: Strikes nearest targets every 2s (prefers distinct targets). Upgrades: +targets (0.8x damage) or +damage (1.6x).
-- **Rolling Boulders**: Spawn from the wall every 4s, roll up lanes, and smack enemies (0.2s reuse cooldown per target). Upgrades: +damage (1.6x) or +count (+1 boulder, each 0.8x damage).
+- **Ice Mage**: Unlocked via upgrade. Fires once every 5s; shards freeze on hit (1s). Upgrades: +pierce (0.8x damage) or add an AoE freeze radius (+50 per upgrade).
+- **Fire Mage**: Unlocked via upgrade. Fires once every 4.2s; hits trigger a point explosion (target takes full damage, nearby units take 50%). Upgrades: +damage (1.6x) or +radius (+50).
+- **Lightning Mage**: Unlocked via upgrade. Strikes nearest targets every 2s (prefers distinct targets). Upgrades: +targets (0.8x damage) or +damage (1.6x).
+- **Rolling Boulders**: Disabled by default; unlock via upgrade to start spawning every 4s. Roll up lanes, hitting enemies with a 0.2s reuse cooldown per target. Upgrades: +damage (1.6x) or +count (+1 boulder, each 0.8x damage).
 
 Damage scaling uses the rule `base_damage * 0.8^penalty_stacks * 1.6^bonus_stacks` automatically.
 

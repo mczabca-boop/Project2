@@ -6,3 +6,7 @@ res://scripts/boulder.gd
 res://scripts/enemies/enemy_base.gd
 res://scripts/projectiles/ice_projectile.gd
 res://scripts/projectiles/projectile_base.gd
+res://scripts/game_manager.gd
+res://scripts/spawner.gd
+res://scripts/systems/upgrade_system.gd
+res://scenes/main.tscn
